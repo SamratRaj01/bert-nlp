@@ -1,0 +1,93 @@
+# Phase 4 configuration — BERT as a next-token predictor under character noise.
+# Everything about the task is INHERITED unchanged: the 500 clean training records, the 500 validation records,
+# the 37 saved noisy files (configs/phase2.yaml), the K = 29,525 output set and the target framing (configs/phase3.yaml,
+# `neural:`), and the metrics. Only the model (stages 1-2) and the context length (stage 3) change.
+# See docs/assignment/Phase-4/PHASE4_PLAN.md.
+
+phase: 4
+label: "preliminary validation results"   # test split stays sealed until the frozen final evaluation
+
+inherits: configs/phase3.yaml             # -> configs/phase2.yaml: records, noise grid, tokenizer checkpoint + revision
+
+bert:
+  train_set: train_a1_slice               # same 500 clean training records as Assignments 2-3 (T = 35,642)
+  input: "[CLS] c1 ... cn [MASK] [SEP]"   # n previous observed pieces; slots before the record start are [PAD], mask 0
+  eos_column: "[SEP]"                     # BERT has no EOS token: the end-of-record output is scored with [SEP] (stand-in)
+  seed: 101
+
+  # ---- models ---------------------------------------------------------------------------------------
+  # Every model must use the pinned bert-base-uncased WordPiece vocabulary (checked by hash before use).
+  # BERT-Large (340M) was dropped by team decision on 2026-12-12; the size ladder stops at base.
+  models:
+    custom:                               # stage 1: BertConfig sized like the Phase 3 FFNNs (about 2.0M parameters)
+      arch: {vocab_size: 30522, hidden_size: 64, num_hidden_layers: 1, num_attention_heads: 2,
+             intermediate_size: 256, max_position_embeddings: 512, type_vocab_size: 2}
+      non_embedding_params: 50000         # cost estimate only
+    tiny:                                 # 4.4M
+      pretrained: google/bert_uncased_L-2_H-128_A-2
+      revision: null                      # not pinned by the Hub card; the resolved commit is recorded in the run info
+      arch: {vocab_size: 30522, hidden_size: 128, num_hidden_layers: 2, num_attention_heads: 2,
+             intermediate_size: 512, max_position_embeddings: 512, type_vocab_size: 2}
+      non_embedding_params: 400000
+      lr: 1.0e-3
+      micro_tokens: 65536
+    small:                                # 29M
+      pretrained: google/bert_uncased_L-4_H-512_A-8
+      revision: null
+      non_embedding_params: 12600000
+      lr: 3.0e-4
+      micro_tokens: 32768
+    base:                                 # 110M, the checkpoint pinned since Phase 1
+      pretrained: bert-base-uncased
+      revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+      non_embedding_params: 85000000
+      lr: 5.0e-5
+      micro_tokens: 8192
+
+  # ---- training (Phase 3 recipe, plus what pretrained models need) ------------------------------------
+  # state: naked = random init, never trained | trained = same random init, trained on the 500 records
+  #        pretrained = published weights, zero-shot | finetuned = published weights, trained on the 500 records
+  training:
+    optimizer: adam
+    batch_size: 128
+    max_epochs: 5
+    random_init_lr: 1.0e-3                # random-init models keep the exact Phase 3 learning rate, no clipping
+    grad_clip: 1.0                        # fine-tuning of pretrained models only
+    weight_decay: 0.0
+    dropout: 0.0                          # BERT's library default is 0.1; the Phase 3 recipe is NO dropout, set explicitly
+    selection: "lowest clean-validation loss after each epoch; an exact tie keeps the earlier epoch"
+    micro_tokens_random_init: 65536       # micro-batch size = micro_tokens // (n + 3); gradient accumulation keeps batch 128
+    ckpt_optimizer: true                  # checkpoint optimizer state too, so an interrupted run resumes exactly
+
+  # ---- the three stages, run in this order ------------------------------------------------------------
+  stages:
+    - {name: stage1_custom, contexts: [2], cells: [[custom, naked], [custom, trained], [tiny, naked], [tiny, trained]]}
+    - {name: stage2_sizes, contexts: [2],
+       cells: [[tiny, pretrained], [tiny, finetuned], [small, pretrained], [small, finetuned],
+               [base, pretrained], [base, finetuned]]}
+    - {name: stage3_context, contexts: [8, 16, 32],
+       cells: [[tiny, pretrained], [tiny, finetuned], [base, pretrained], [base, finetuned]]}
+
+  evaluation:
+    conditions: all                       # all = 37 conditions; seed11 = clean + seed 11 only (cheaper; flagged by n_seeds)
+    eval_tokens: 65536                    # (n + 3)-token inputs per scoring batch = eval_tokens // (n + 3); memory only
+    deduplicate: true                     # each identical (context, target) pair is scored once; same numbers, less work
+    true_loss: "H_true = S / T_clean (35,971): the same denominator for every condition (Phase 3 extension E2)"
+
+  regression:                             # tiny naked + pretrained at n = 2 involve no training: they must reproduce Phase 4a
+    source: results/phase4/phase4a/bert_condition_rows.csv
+    tolerance_cpu: 1.0e-3
+    tolerance_gpu: 5.0e-3                 # fp16 autocast on cuda
+
+  runtime:
+    device: auto                          # auto = cuda, else mps, else cpu (recorded in the run info)
+    torch_threads: 4
+    assumed_tflops: 20                    # cost estimate only; UNMEASURED; the run logs the real rate
+
+  smoke:                                  # tiny, fast self-test on CPU; never used for reported results
+    train_records: 25
+    max_epochs: 1
+    eval_records: 40
+    conditions: [clean, ins-p0.10-s11, del-p0.10-s11, sub-p0.10-s11]
+    cells: [[custom, naked], [custom, trained], [tiny, naked], [tiny, trained]]
+    contexts: [2, 8]

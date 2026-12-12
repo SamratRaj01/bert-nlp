@@ -1,0 +1,1 @@
+{"cell": "tiny-naked-n2-59ef159ac82a", "stage": "stage1_custom", "size": "tiny", "state": "naked", "n": 2, "parameters": 4416698, "non_embedding": 396544, "device": "cuda", "sha256": "a075ba699af945fffebd60d242747e48ac8665d8037170684188d3c182589c43", "seconds": 14.652745485305786, "load_info": {}}

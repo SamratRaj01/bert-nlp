@@ -9,6 +9,9 @@ that belongs here.
   vocabulary and λ settings). Everything above the `FROZEN BY phase2.ipynb` marker is the protocol and
   is hashed (`protocol_sha256`) into every manifest row; the `frozen_lambdas` block below it is written
   by the notebook (step B6) before any noisy scoring and must not be edited by hand.
+- `phase3.yaml` — Phase 3 geometry, neural and extension settings (inherits `phase2.yaml`).
+- `phase4.yaml` — Phase 4 BERT next-token settings: models (custom, tiny, small, base; Large dropped), per-size
+  learning rates, the three stages, evaluation and the Phase 4a regression check (inherits `phase3.yaml`).
 
 ## Fields in `config.yaml`
 | Field | Meaning |

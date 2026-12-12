@@ -1,0 +1,390 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+K=29525 outputs | train targets 35642 | clean validation targets 35971 | parity with Assignments 2-3: all 37 conditions OK
+=== stage1_custom ===
+[stage1_custom] custom / naked / context 2: start
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 8s (112,490/s)
+[stage1_custom] custom / naked / context 2: done in 16s | clean H=10.3116 acc=0.0000
+[stage1_custom] custom / trained / context 2: start
+    epoch 1  train 7.4470  val 7.3014  acc 0.1040  (3s)
+    epoch 2  train 6.4006  val 7.3194  acc 0.1228  (2s)
+    epoch 3  train 6.0525  val 7.4689  acc 0.1338  (2s)
+    epoch 4  train 5.7868  val 7.6026  acc 0.1264  (2s)
+    epoch 5  train 5.5318  val 7.7594  acc 0.1321  (2s)
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 7s (125,413/s)
+[stage1_custom] custom / trained / context 2: done in 26s | clean H=7.3014 acc=0.1040
+[stage1_custom] tiny / naked / context 2: start
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 8s (111,137/s)
+[stage1_custom] tiny / naked / context 2: done in 15s | clean H=10.2871 acc=0.0000
+[stage1_custom] tiny / trained / context 2: start
+    epoch 1  train 7.1826  val 7.1984  acc 0.1289  (3s)
+    epoch 2  train 6.1617  val 7.3133  acc 0.1351  (3s)
+    epoch 3  train 5.7270  val 7.6620  acc 0.1298  (3s)
+    epoch 4  train 5.3850  val 7.7349  acc 0.1292  (3s)
+    epoch 5  train 5.0689  val 7.9845  acc 0.1351  (3s)
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 9s (105,075/s)
+[stage1_custom] tiny / trained / context 2: done in 31s | clean H=7.1984 acc=0.1289
+=== stage2_sizes ===
+[stage2_sizes] tiny / pretrained / context 2: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 6874.83it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 8s (110,138/s)
+[stage2_sizes] tiny / pretrained / context 2: done in 19s | clean H=7.2759 acc=0.0631
+[stage2_sizes] tiny / finetuned / context 2: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 4571.69it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 5.6560  val 6.5944  acc 0.1782  (3s)
+    epoch 2  train 4.3386  val 7.0567  acc 0.1583  (3s)
+    epoch 3  train 3.4297  val 7.6279  acc 0.1443  (4s)
+    epoch 4  train 2.8416  val 8.4127  acc 0.1314  (3s)
+    epoch 5  train 2.4747  val 8.8635  acc 0.1327  (3s)
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 8s (106,073/s)
+[stage2_sizes] tiny / finetuned / context 2: done in 33s | clean H=6.5944 acc=0.1782
+[stage2_sizes] small / pretrained / context 2: start
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 23753.14it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-4_H-512_A-8
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 21s (42,952/s)
+[stage2_sizes] small / pretrained / context 2: done in 32s | clean H=7.0071 acc=0.0967
+[stage2_sizes] small / finetuned / context 2: start
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 22486.39it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-4_H-512_A-8
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 5.2583  val 6.0672  acc 0.1902  (8s)
+    epoch 2  train 3.8350  val 6.5763  acc 0.1664  (8s)
+    epoch 3  train 2.7703  val 7.4208  acc 0.1505  (8s)
+    epoch 4  train 2.1717  val 7.9371  acc 0.1452  (8s)
+    epoch 5  train 1.8844  val 8.4952  acc 0.1334  (8s)
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 20s (43,883/s)
+[stage2_sizes] small / finetuned / context 2: done in 86s | clean H=6.0672 acc=0.1902
+[stage2_sizes] base / pretrained / context 2: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4539.46it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 76s (11,687/s)
+[stage2_sizes] base / pretrained / context 2: done in 91s | clean H=15.5411 acc=0.0306
+[stage2_sizes] base / finetuned / context 2: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4577.50it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 5.2617  val 5.5083  acc 0.2152  (27s)
+    epoch 2  train 3.8026  val 5.8546  acc 0.2044  (27s)
+    epoch 3  train 2.8164  val 6.3345  acc 0.1870  (27s)
+    epoch 4  train 2.0993  val 6.7752  acc 0.1725  (27s)
+    epoch 5  train 1.7401  val 7.0002  acc 0.1707  (27s)
+    pairs: 1,761,499 targets -> 893,439 unique (51%); 893,439 still to score (0 cached)
+    scored 893,439 unique pairs in 77s (11,638/s)
+[stage2_sizes] base / finetuned / context 2: done in 359s | clean H=5.5083 acc=0.2152
+=== stage3_context ===
+[stage3_context] tiny / pretrained / context 8: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 4693.87it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 1,383,954 unique (79%); 1,383,954 still to score (0 cached)
+    scored 1,383,954 unique pairs in 15s (92,570/s)
+[stage3_context] tiny / pretrained / context 8: done in 23s | clean H=7.1868 acc=0.0662
+[stage3_context] tiny / finetuned / context 8: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 4015.98it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 5.3486  val 6.3794  acc 0.1863  (3s)
+    epoch 2  train 3.9237  val 7.0039  acc 0.1679  (3s)
+    epoch 3  train 2.9123  val 7.7774  acc 0.1486  (4s)
+    epoch 4  train 2.1743  val 8.6200  acc 0.1384  (3s)
+    epoch 5  train 1.6229  val 9.5170  acc 0.1282  (3s)
+    pairs: 1,761,499 targets -> 1,383,954 unique (79%); 1,383,954 still to score (0 cached)
+    scored 1,383,954 unique pairs in 15s (89,829/s)
+[stage3_context] tiny / finetuned / context 8: done in 43s | clean H=6.3794 acc=0.1863
+[stage3_context] base / pretrained / context 8: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4444.82it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 1,383,954 unique (79%); 1,383,954 still to score (0 cached)
+    scored 783,145/1,383,954 unique pairs (6,223/s)
+    scored 1,383,954 unique pairs in 224s (6,181/s)
+[stage3_context] base / pretrained / context 8: done in 236s | clean H=14.1899 acc=0.0398
+[stage3_context] base / finetuned / context 8: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4719.11it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 4.3679  val 4.5619  acc 0.2910  (36s)
+    epoch 2  train 2.6065  val 4.9330  acc 0.2778  (36s)
+    epoch 3  train 1.2996  val 5.5280  acc 0.2626  (36s)
+    epoch 4  train 0.5185  val 5.8410  acc 0.2553  (36s)
+    epoch 5  train 0.2887  val 6.0479  acc 0.2503  (36s)
+    pairs: 1,761,499 targets -> 1,383,954 unique (79%); 1,383,954 still to score (0 cached)
+    scored 783,145/1,383,954 unique pairs (6,205/s)
+    scored 1,383,954 unique pairs in 223s (6,197/s)
+[stage3_context] base / finetuned / context 8: done in 479s | clean H=4.5619 acc=0.2910
+[stage3_context] tiny / pretrained / context 16: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 4533.10it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 1,502,593 unique (85%); 1,502,593 still to score (0 cached)
+    scored 1,502,593 unique pairs in 19s (79,173/s)
+[stage3_context] tiny / pretrained / context 16: done in 27s | clean H=7.9091 acc=0.0542
+[stage3_context] tiny / finetuned / context 16: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 16288.56it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 5.2855  val 6.4016  acc 0.1848  (4s)
+    epoch 2  train 3.8687  val 6.9730  acc 0.1676  (4s)
+    epoch 3  train 2.9015  val 7.6636  acc 0.1520  (4s)
+    epoch 4  train 2.1952  val 8.4991  acc 0.1431  (4s)
+    epoch 5  train 1.6596  val 9.2818  acc 0.1374  (4s)
+    pairs: 1,761,499 targets -> 1,502,593 unique (85%); 1,502,593 still to score (0 cached)
+    scored 1,502,593 unique pairs in 19s (77,433/s)
+[stage3_context] tiny / finetuned / context 16: done in 46s | clean H=6.4016 acc=0.1848
+[stage3_context] base / pretrained / context 16: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 5224.55it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 1,502,593 unique (85%); 1,502,593 still to score (0 cached)
+    scored 466,634/1,502,593 unique pairs (3,814/s)
+    scored 934,569/1,502,593 unique pairs (3,816/s)
+    scored 1,408,119/1,502,593 unique pairs (3,803/s)
+    scored 1,502,593 unique pairs in 395s (3,803/s)
+[stage3_context] base / pretrained / context 16: done in 407s | clean H=13.9149 acc=0.0436
+[stage3_context] base / finetuned / context 16: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4439.39it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 4.0746  val 4.2605  acc 0.3184  (49s)
+    epoch 2  train 2.3562  val 4.6170  acc 0.3061  (49s)
+    epoch 3  train 1.1316  val 5.1107  acc 0.2937  (50s)
+    epoch 4  train 0.4526  val 5.4445  acc 0.2884  (50s)
+    epoch 5  train 0.2636  val 5.6231  acc 0.2841  (49s)
+    pairs: 1,761,499 targets -> 1,502,593 unique (85%); 1,502,593 still to score (0 cached)
+    scored 466,634/1,502,593 unique pairs (3,817/s)
+    scored 934,569/1,502,593 unique pairs (3,818/s)
+    scored 1,408,119/1,502,593 unique pairs (3,810/s)
+    scored 1,502,593 unique pairs in 395s (3,807/s)
+[stage3_context] base / finetuned / context 16: done in 789s | clean H=4.2605 acc=0.3184
+[stage3_context] tiny / pretrained / context 32: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 4594.82it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 1,572,054 unique (89%); 1,572,054 still to score (0 cached)
+    scored 1,572,054 unique pairs in 26s (59,781/s)
+[stage3_context] tiny / pretrained / context 32: done in 36s | clean H=8.1323 acc=0.0520
+[stage3_context] tiny / finetuned / context 32: start
+Loading weights:   0%|          | 0/42 [00:00<?, ?it/s]Loading weights: 100%|██████████| 42/42 [00:00<00:00, 4671.46it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: google/bert_uncased_L-2_H-128_A-2
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 5.2444  val 6.3834  acc 0.1854  (4s)
+    epoch 2  train 3.8440  val 6.9144  acc 0.1691  (4s)
+    epoch 3  train 2.8932  val 7.6104  acc 0.1566  (4s)
+    epoch 4  train 2.2130  val 8.4622  acc 0.1456  (4s)
+    epoch 5  train 1.6820  val 9.2471  acc 0.1358  (4s)
+    pairs: 1,761,499 targets -> 1,572,054 unique (89%); 1,572,054 still to score (0 cached)
+    scored 1,572,054 unique pairs in 26s (60,007/s)
+[stage3_context] tiny / finetuned / context 32: done in 56s | clean H=6.3834 acc=0.1854
+[stage3_context] base / pretrained / context 32: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 10085.22it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    pairs: 1,761,499 targets -> 1,572,054 unique (89%); 1,572,054 still to score (0 cached)
+    scored 262,347/1,572,054 unique pairs (2,138/s)
+    scored 521,713/1,572,054 unique pairs (2,144/s)
+    scored 779,411/1,572,054 unique pairs (2,142/s)
+    scored 1,044,591/1,572,054 unique pairs (2,143/s)
+    scored 1,303,611/1,572,054 unique pairs (2,139/s)
+    scored 1,570,900/1,572,054 unique pairs (2,138/s)
+    scored 1,572,054 unique pairs in 735s (2,138/s)
+[stage3_context] base / pretrained / context 32: done in 748s | clean H=14.2413 acc=0.0461
+[stage3_context] base / finetuned / context 32: start
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 5015.03it/s]
+[transformers] [1mBertForMaskedLM LOAD REPORT[0m from: bert-base-uncased
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+bert.pooler.dense.weight    | UNEXPECTED |  | 
+cls.seq_relationship.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    epoch 1  train 4.0072  val 4.1004  acc 0.3330  (77s)
+    epoch 2  train 2.2700  val 4.4254  acc 0.3197  (77s)
+    epoch 3  train 1.1008  val 4.8999  acc 0.3061  (77s)
+    epoch 4  train 0.4582  val 5.1865  acc 0.3007  (77s)
+    epoch 5  train 0.2710  val 5.3820  acc 0.2983  (76s)
+    pairs: 1,761,499 targets -> 1,572,054 unique (89%); 1,572,054 still to score (0 cached)
+    scored 262,347/1,572,054 unique pairs (2,141/s)
+    scored 521,713/1,572,054 unique pairs (2,145/s)
+    scored 779,411/1,572,054 unique pairs (2,144/s)
+    scored 1,044,591/1,572,054 unique pairs (2,142/s)
+    scored 1,303,611/1,572,054 unique pairs (2,139/s)
+    scored 1,570,900/1,572,054 unique pairs (2,137/s)
+    scored 1,572,054 unique pairs in 736s (2,137/s)
+[stage3_context] base / finetuned / context 32: done in 1,227s | clean H=4.1004 acc=0.3330
+814 condition rows, 22 noisy model states; wrote /content/Bert-Project/results/phase4
+         stage   size      state  context       H  accuracy  best_epoch
+ stage1_custom custom      naked        2 10.3116    0.0000         NaN
+ stage1_custom custom    trained        2  7.3014    0.1040         1.0
+ stage1_custom   tiny      naked        2 10.2871    0.0000         NaN
+ stage1_custom   tiny    trained        2  7.1984    0.1289         1.0
+  stage2_sizes   base  finetuned        2  5.5083    0.2152         1.0
+  stage2_sizes   base pretrained        2 15.5411    0.0306         NaN
+  stage2_sizes  small  finetuned        2  6.0672    0.1902         1.0
+  stage2_sizes  small pretrained        2  7.0071    0.0967         NaN
+  stage2_sizes   tiny  finetuned        2  6.5944    0.1782         1.0
+  stage2_sizes   tiny pretrained        2  7.2759    0.0631         NaN
+stage3_context   base  finetuned        8  4.5619    0.2910         1.0
+stage3_context   base  finetuned       16  4.2605    0.3184         1.0
+stage3_context   base  finetuned       32  4.1004    0.3330         1.0
+stage3_context   base pretrained        8 14.1899    0.0398         NaN
+stage3_context   base pretrained       16 13.9149    0.0436         NaN
+stage3_context   base pretrained       32 14.2413    0.0461         NaN
+stage3_context   tiny  finetuned        8  6.3794    0.1863         1.0
+stage3_context   tiny  finetuned       16  6.4016    0.1848         1.0
+stage3_context   tiny  finetuned       32  6.3834    0.1854         1.0
+stage3_context   tiny pretrained        8  7.1868    0.0662         NaN
+stage3_context   tiny pretrained       16  7.9091    0.0542         NaN
+stage3_context   tiny pretrained       32  8.1323    0.0520         NaN

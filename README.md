@@ -5,6 +5,7 @@
 | 1 — Foundations (corpus, character noise, WordPiece) | `phase1.ipynb` | `docs/assignment/Phase-1/PHASE1_PLAN.md` | `docs/phase1_summary.md` |
 | 2 — Baselines (n-gram LMs under noise) | `phase2.ipynb` | `docs/assignment/Phase-2/PHASE2_PLAN.md` | `docs/phase2_summary.md` |
 | 3 — Neural prediction and vector drift (+ team extensions) | `phase3.ipynb` | `docs/assignment/Phase-3/PHASE3_PLAN.md` | `docs/phase3_geometry_summary.md`, `docs/phase3_neural_summary.md`, `docs/phase3_extensions_summary.md` |
+| 4 — BERT as a next-token predictor (size and context ladders) | `phase4.ipynb`, `bert_next_token.py` | `docs/assignment/Phase-4/PHASE4_PLAN.md` | `docs/phase4_summary.md` |
 
 ## Phase 1 (Foundations)
 
@@ -95,7 +96,6 @@ files. The corpus-size comparison is `results/phase2/corpus_size_comparison.csv`
 
 Phase 2 also needs `matplotlib` (in `requirements.txt`).
 
-<<<<<<< HEAD
 ## Assignment 3, Workstream A (vector drift) — run order
 
 ```
@@ -114,7 +114,7 @@ records), pairs each with its noisy counterpart from the Assignment 2 edit logs 
 regenerated), mean-pools raw `E` rows per span (no special tokens), and reports cosine and raw
 Euclidean distance for all 37 conditions. Empty or zero-norm pairs are counted as undefined, never
 imputed. These are preliminary validation results; vector drift does not measure meaning.
-=======
+
 ## Phase 3 — run order
 
 ```
@@ -138,7 +138,24 @@ them. Trace any sentence from the terminal:
 The 36 high-rate noise files (~230 MB) and the sweep checkpoints are not committed. They are deterministic, the first
 command regenerates them, and their SHA-256 hashes are tracked (`derived/phase3/noisy_ext/index.csv`,
 `results/phase3/ext/ext_run_info.json`).
->>>>>>> phase3-extensions
+
+## Phase 4 — run order
+
+```
+.venv/bin/python -m pytest tests/test_bertlm.py                 # framing, input layout, scoring, resume (~3 s, no downloads)
+.venv/bin/python bert_next_token.py --smoke                     # CPU self-test (~10 s); never reported
+.venv/bin/python bert_next_token.py --stage stage1_custom       # custom BERT + BERT-Tiny from scratch (laptop is fine)
+.venv/bin/python bert_next_token.py --stage stage2_sizes --sizes tiny small
+.venv/bin/python bert_next_token.py --stage stage2_sizes --sizes base   # GPU recommended
+.venv/bin/python bert_next_token.py --stage stage3_context      # contexts 8, 16, 32; CUDA GPU recommended
+.venv/bin/python bert_next_token.py --tables                    # rebuild results/phase4/ from the saved rows
+.venv/bin/python tools/build_phase4_notebook.py                 # regenerate phase4.ipynb (the walk-through)
+```
+
+The task is Phase 3's, unchanged; only the predictor changes (BERT's masked-LM head on `[CLS] c1…cn [MASK] [SEP]`).
+Every run is resumable: finished cells are skipped and interrupted training continues from its last epoch. BERT
+weights, checkpoints and score caches under `derived/phase4/` are git-ignored; `rows.jsonl` and `cells/` are tracked.
+BERT-Large was dropped from the size ladder. On Colab, put the repo on Drive and set `REPO_ON_DRIVE` in `phase4.ipynb`.
 
 ## Ethics
 
